@@ -1,0 +1,98 @@
+{
+  "name": "Diagnostic Medical (Exemplu Laborator 11)",
+  "description": "Rețeaua de referință din Laboratorul 11 pentru validarea exactității matematice (ex. P(Gripa=Da | Oboseala=Da, Anorexie=Da) = 39.63%).",
+  "nodes": {
+    "Gripa": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.1,
+          0.9
+        ]
+      }
+    },
+    "Abces": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.05,
+          0.95
+        ]
+      }
+    },
+    "Febra": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [
+        "Gripa",
+        "Abces"
+      ],
+      "cpt": {
+        "Da,Da": [
+          0.8,
+          0.2
+        ],
+        "Da,Nu": [
+          0.7,
+          0.3
+        ],
+        "Nu,Da": [
+          0.25,
+          0.75
+        ],
+        "Nu,Nu": [
+          0.05,
+          0.95
+        ]
+      }
+    },
+    "Oboseala": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [
+        "Febra"
+      ],
+      "cpt": {
+        "Da": [
+          0.6,
+          0.4
+        ],
+        "Nu": [
+          0.2,
+          0.8
+        ]
+      }
+    },
+    "Anorexie": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [
+        "Febra"
+      ],
+      "cpt": {
+        "Da": [
+          0.5,
+          0.5
+        ],
+        "Nu": [
+          0.1,
+          0.9
+        ]
+      }
+    }
+  }
+}
