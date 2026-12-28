@@ -1,0 +1,123 @@
+{
+  "name": "Securitate Informatică - Detecție Atacuri",
+  "description": "Rețea bayesiană pentru diagnosticarea cauzelor probabile ale unui incident de securitate (Brute-Force, Malware, DDoS) pe baza alertelor observate.",
+  "nodes": {
+    "Atac_BruteForce": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.02,
+          0.98
+        ]
+      }
+    },
+    "Infectie_Malware": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.01,
+          0.99
+        ]
+      }
+    },
+    "Atac_DDoS": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.005,
+          0.995
+        ]
+      }
+    },
+    "Port_Scan": {
+      "values": [
+        "Detectat",
+        "Nedetectat"
+      ],
+      "parents": [
+        "Atac_BruteForce",
+        "Infectie_Malware"
+      ],
+      "cpt": {
+        "Da,Da": [
+          0.95,
+          0.05
+        ],
+        "Da,Nu": [
+          0.8,
+          0.2
+        ],
+        "Nu,Da": [
+          0.6,
+          0.4
+        ],
+        "Nu,Nu": [
+          0.05,
+          0.95
+        ]
+      }
+    },
+    "Loginuri_Esuate": {
+      "values": [
+        "Normal",
+        "Ridicat",
+        "Critic"
+      ],
+      "parents": [
+        "Atac_BruteForce"
+      ],
+      "cpt": {
+        "Da": [
+          0.02,
+          0.28,
+          0.7
+        ],
+        "Nu": [
+          0.92,
+          0.07,
+          0.01
+        ]
+      }
+    },
+    "Trafic_Neobisnuit": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [
+        "Infectie_Malware",
+        "Atac_DDoS"
+      ],
+      "cpt": {
+        "Da,Da": [
+          0.99,
+          0.01
+        ],
+        "Da,Nu": [
+          0.75,
+          0.25
+        ],
+        "Nu,Da": [
+          0.96,
+          0.04
+        ],
+        "Nu,Nu": [
+          0.03,
+          0.97
+        ]
+      }
+    }
+  }
+}
