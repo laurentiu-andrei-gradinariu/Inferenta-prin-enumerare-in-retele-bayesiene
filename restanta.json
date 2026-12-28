@@ -1,0 +1,178 @@
+{
+  "name": "Evaluare Risc Restanta Universitara",
+  "description": "Retea bayesiana care modeleaza probabilitatea promovarii unui examen în functie de job part-time, dificultatea materiei, prezența, orele de studiu și somn.",
+  "nodes": {
+    "Job_PartTime": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.35,
+          0.65
+        ]
+      }
+    },
+    "Dificultate_Materie": {
+      "values": [
+        "Usoara",
+        "Medie",
+        "Grea"
+      ],
+      "parents": [],
+      "cpt": {
+        "": [
+          0.2,
+          0.5,
+          0.3
+        ]
+      }
+    },
+    "Prezenta": {
+      "values": [
+        "Ridicata",
+        "Scazuta"
+      ],
+      "parents": [
+        "Job_PartTime"
+      ],
+      "cpt": {
+        "Da": [
+          0.4,
+          0.6
+        ],
+        "Nu": [
+          0.85,
+          0.15
+        ]
+      }
+    },
+    "Ore_Studiu": {
+      "values": [
+        "Suficiente",
+        "Insuficiente"
+      ],
+      "parents": [
+        "Job_PartTime",
+        "Dificultate_Materie"
+      ],
+      "cpt": {
+        "Da,Usoara": [
+          0.6,
+          0.4
+        ],
+        "Da,Medie": [
+          0.45,
+          0.55
+        ],
+        "Da,Grea": [
+          0.3,
+          0.7
+        ],
+        "Nu,Usoara": [
+          0.85,
+          0.15
+        ],
+        "Nu,Medie": [
+          0.7,
+          0.3
+        ],
+        "Nu,Grea": [
+          0.55,
+          0.45
+        ]
+      }
+    },
+    "Somn_Adecvat": {
+      "values": [
+        "Da",
+        "Nu"
+      ],
+      "parents": [
+        "Job_PartTime",
+        "Ore_Studiu"
+      ],
+      "cpt": {
+        "Da,Suficiente": [
+          0.3,
+          0.7
+        ],
+        "Da,Insuficiente": [
+          0.65,
+          0.35
+        ],
+        "Nu,Suficiente": [
+          0.7,
+          0.3
+        ],
+        "Nu,Insuficiente": [
+          0.9,
+          0.1
+        ]
+      }
+    },
+    "Promovare_Examen": {
+      "values": [
+        "Promovat",
+        "Restanta"
+      ],
+      "parents": [
+        "Prezenta",
+        "Ore_Studiu",
+        "Dificultate_Materie"
+      ],
+      "cpt": {
+        "Ridicata,Suficiente,Usoara": [
+          0.98,
+          0.02
+        ],
+        "Ridicata,Suficiente,Medie": [
+          0.9,
+          0.1
+        ],
+        "Ridicata,Suficiente,Grea": [
+          0.75,
+          0.25
+        ],
+        "Ridicata,Insuficiente,Usoara": [
+          0.8,
+          0.2
+        ],
+        "Ridicata,Insuficiente,Medie": [
+          0.55,
+          0.45
+        ],
+        "Ridicata,Insuficiente,Grea": [
+          0.3,
+          0.7
+        ],
+        "Scazuta,Suficiente,Usoara": [
+          0.85,
+          0.15
+        ],
+        "Scazuta,Suficiente,Medie": [
+          0.65,
+          0.35
+        ],
+        "Scazuta,Suficiente,Grea": [
+          0.45,
+          0.55
+        ],
+        "Scazuta,Insuficiente,Usoara": [
+          0.5,
+          0.5
+        ],
+        "Scazuta,Insuficiente,Medie": [
+          0.25,
+          0.75
+        ],
+        "Scazuta,Insuficiente,Grea": [
+          0.08,
+          0.92
+        ]
+      }
+    }
+  }
+}
