@@ -10,6 +10,11 @@ class BayesianNetwork:
         self.check_tables()
         self.sorted_vars = self.sort_parents_first()
 
+    @classmethod
+    def from_file(cls, path):
+        with open(path, "r", encoding="utf-8") as file:
+            return cls(json.load(file))
+
     def check_parents_exist(self):
         for node in self.nodes:
             for parent in self.nodes[node]["parents"]:
@@ -39,6 +44,27 @@ class BayesianNetwork:
                     raise ValueError(f"Nodul '{node}', linia '{key}': trebuie {len(values)} probabilitati.")
                 if min(row) < 0 or abs(sum(row) - 1) > 0.0001:
                     raise ValueError(f"Nodul '{node}', linia '{key}': valori pozitive cu suma 1.")
+
+
+    def sort_parents_first(self):
+        ordered = []
+        while len(ordered) < len(self.nodes):
+            added_something = False
+            for node in self.nodes:
+                if node not in ordered and self.all_parents_in(node, ordered):
+                    ordered.append(node)
+                    added_something = True
+            if not added_something:
+                raise ValueError("Reteaua contine un ciclu !")
+
+        return ordered
+
+    def all_parents_in(self, node, ordered):
+        for parent in self.nodes[node]["parents"]:
+            if parent not in ordered:
+                return False
+        return True
+
     def probability(self, node, value, known):
       
         parent_values = []
@@ -48,7 +74,17 @@ class BayesianNetwork:
         key = ",".join(parent_values) 
         position = self.nodes[node]["values"].index(value)
         return self.nodes[node]["cpt"][key][position]
-    
+
+    def relevant_nodes(self, start_nodes):
+        relevant = set()
+        to_visit = list(start_nodes)
+        while to_visit:
+            node = to_visit.pop()
+            if node not in relevant:
+                relevant.add(node)
+                to_visit.extend(self.nodes[node]["parents"])
+        return [node for node in self.sorted_vars if node in relevant]
+
     def enumerate_all(self, remaining, known):
        
         if not remaining:
@@ -69,3 +105,29 @@ class BayesianNetwork:
             p = self.probability(node, value, extended)
             total += p * self.enumerate_all(rest, extended)
         return total
+
+    def evidence_probability(self, evidence):
+        return self.enumerate_all(self.relevant_nodes(evidence), evidence)
+
+    def enumeration_ask(self, query, evidence):
+        values = self.nodes[query]["values"]
+        if query in evidence:
+            certain = {value: float(value == evidence[query]) for value in values}
+            return certain, dict(certain), 1.0, [query]
+
+        relevant = self.relevant_nodes([query] + list(evidence))
+        raw = {}
+        for value in values:
+            known = dict(evidence)
+            known[query] = value
+            raw[value] = self.enumerate_all(relevant, known)
+
+        total = sum(raw.values())
+        if total == 0:
+            raise ValueError("Evidenta este imposibila: P(e) = 0.")
+        alpha = 1 / total
+
+        result = {}
+        for value in values:
+            result[value] = alpha * raw[value]
+        return result, raw, alpha, relevant
